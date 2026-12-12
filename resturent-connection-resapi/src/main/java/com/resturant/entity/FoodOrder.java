@@ -1,5 +1,8 @@
 package com.resturant.entity;
 
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -7,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -29,6 +33,11 @@ public class FoodOrder {
 	@ManyToOne
 	@JoinColumn(name="customer_id")
 	private Customer customer;
+	
+	
+	@OneToMany(mappedBy = "salesDetails",cascade = CascadeType.ALL)
+	private List<SalesDetails> sales;
+	
 	
 	public FoodOrder() {
 		
@@ -72,6 +81,14 @@ public class FoodOrder {
 
 	public void setCustomer(Customer customer) {
 		this.customer = customer;
+	}
+
+	public List<SalesDetails> getSales() {
+		return sales;
+	}
+
+	public void setSales(List<SalesDetails> sales) {
+		this.sales = sales;
 	}
 
 }
