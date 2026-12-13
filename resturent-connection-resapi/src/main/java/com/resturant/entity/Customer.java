@@ -36,8 +36,6 @@ public class Customer {
 	@OneToMany(mappedBy = "customer",cascade = CascadeType.ALL)
 	private List<FoodOrder> orders;
 	
-	@OneToMany(mappedBy = "customer",cascade = CascadeType.ALL)
-	private List<SalesDetails> sales;
 	
 	
 	public Customer() {
@@ -92,16 +90,7 @@ public class Customer {
 		this.orders = orders;
 	}
 
-	public List<SalesDetails> getSales() {
-		return sales;
-	}
-
-	public void setSales(List<SalesDetails> sales) {
-		this.sales = sales;
-	}
-	
-	
-	
+		
 	
 	
 
